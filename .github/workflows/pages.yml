@@ -183,8 +183,9 @@ jobs:
 
       # The examples, live under examples/<name>/. They load the site's own
       # files: the .glb files, thumbs/ and animations/ at the site root. The
-      # two plain HTML examples take it from ?base=../../ (the home page's
-      # links carry it); the Vite ones are built with VITE_AVATAR_BASE.
+      # plain HTML source defaults to ./avatars/ for local use; its Pages copy
+      # gets a site-root-relative fallback below. The Vite examples are built
+      # with VITE_AVATAR_BASE.
       - name: Build the examples
         env:
           BASE_PATH: ${{ steps.pages.outputs.base_path }}
@@ -192,6 +193,10 @@ jobs:
           for name in plain-html face-tracking; do
             mkdir -p "dist/examples/$name"
             cp -R "examples/$name/." "dist/examples/$name/"
+          done
+          for file in dist/examples/plain-html/index.html dist/examples/face-tracking/main.js; do
+            sed -i "s|?? './avatars/'|?? '../../'|" "$file"
+            grep -Fq "?? '../../'" "$file"
           done
           for name in vite-library react-three-fiber react-avatar-table; do
             (

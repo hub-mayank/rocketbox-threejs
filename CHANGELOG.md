@@ -6,6 +6,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+### Fixed
+
+- The plain-HTML examples on GitHub Pages now load avatars when opened directly, without a `?base=` query string.
+
 ## [0.1.2] - 2026-12-12
 
 The first fixes from outside contributors.
